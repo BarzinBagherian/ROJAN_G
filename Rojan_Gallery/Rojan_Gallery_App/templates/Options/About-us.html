@@ -1,0 +1,140 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+         <meta charset="UTF-8">
+         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+         <link rel="icon" href="{% static 'SVG/About-us-B4D3D9.svg' %}" />
+         <link rel="stylesheet" href="{% static 'Full_File_Css_Styles.css' %}">
+         <title>About us</title>
+</head>
+
+<body class="m-0 bg-[#0F3040] ABU-body" id="App_ABU">
+
+         <header
+                  class="ABU-header-section w-full h-[10vh] bg-[#A56F63] z-[500] fixed shadow-default p-1 flex items-center flex-row justify-center">
+
+                  <h1 class="h-full text-[3rem] font-extrabold text-shadow-normal text-white">About us</h1>
+         </header>
+         <main class="ABU-main-section w-full flex items-center justify-center flex-col">
+                  <section
+                           class="ABU-global-description-section w-full h-[60vh] pb-5 pt-5 flex mt-[12vh] items-start justify-center flex-row">
+                           <div class="ABU-LOGO h-[60vh] flex items-center">
+                                    <img src="{% static 'Pictures/LoginPageBackground.jpg'%}" alt="LOGO is loading..."
+                                             class="ABU-global-description-image w-[40vw] h-[40vw] max-h-[50vh] rounded-[1rem] shadow-default mt-[60px]">
+                           </div>
+                           <div class="ABU-global-description-text-box w-[50%] h-[50vh] mt-[60px] ml-[20px] p-4">
+                                    <h2 class="text-[2rem] text-white font-extrabold text-shadow-normal pb-7">ROJAN
+                                             Gallery
+                                             description</h2>
+                                    <p class="text-white font-bold text-shadow-normal text-[1.3rem]">Lorem ipsum, dolor
+                                             sit amet consectetur adipisicing elit. Cupiditate delectus cum facere,
+                                             excepturi nemo cumque debitis doloribus accusamus maiores nesciunt culpa,
+                                             dolor repellendus magnam at dolore! Quod in suscipit iste, eos ex illum
+                                             similique explicabo deserunt aperiam cupiditate at alias corrupti molestiae
+                                             minima quos amet ipsum veniam magnam totam omnis itaque officia. Repellat
+                                             impedit fugiat expedita deleniti asperiores, tempore eius sit earum, aut
+                                             eos eaque autem doloribus explicabo doloremque maiores?</p>
+                           </div>
+                  </section>
+                  <section class="ABU-personal-description-section w-full min-h-[60vh] mt-8 shadow-default"
+                           :style="personalSectionBack">
+                           <ul
+                                    class="ABU-personal-description-list-box w-ful h-full lp-4 flex items-center justify-center relative">
+
+                                    <li v-for="item in images"
+                                             class="ABU-card h-[90%] flex items-center justify-center rounded-[1rem] m-6  hover-shadow transition-200 shadow-default">
+                                             <figure class="relative w-full h-full rounded-[1rem]">
+                                                      <img :src="item.url" alt="Loading"
+                                                               class="w-full h-full rounded-[1rem] ABU-image">
+                                                      <figcaption
+                                                               class="w-full h-full opacity-0 transition-200 hover:opacity-100 bg-[#111a] backdrop-blur-[2rem] flex items-center justify-center flex-col absolute rounded-[1rem] top-0 right-0">
+                                                               <h3
+                                                                        class="w-full h-[15%] p-2 text-[1.1rem] font-extrabold text-white absolute top-0 right-0 flex items-center justify-center">
+                                                                        Personal informations</h3>
+
+                                                               <ul
+                                                                        class="w-full h-[50%] flex items-center flex-col justify-start p-1 absolute top-[20%] pl-2">
+                                                                        <li v-for="(value, index) in Object.values(item).slice(1, -1)"
+                                                                                 :key="index"
+                                                                                 class="w-full text-white text-shadow-normal gap-2 p-2 flex flex-col">
+                                                                                 <div
+                                                                                          class="w-full text-shadow-normal font-frank font-extrabold">
+                                                                                          <strong
+                                                                                                   class="font-bold text-[#aaa]">[[
+                                                                                                   Object.keys(item).slice(1,
+                                                                                                   -1)[index]
+                                                                                                   ]]</strong> : [[
+                                                                                          value ]]
+                                                                                 </div>
+                                                                        </li>
+                                                               </ul>
+                                                               <p
+                                                                        class="w-full h-[30%] border-t-[1px] border-t-[#aaa] rounded-[0.3rem] bg-[#1119] text-white text-[1.2rem] pt-5 p-3 FMRTP  absolute bottom-0 rounded-bl-[1rem] rounded-br-[1rem] ">
+                                                                        <strong class="text-[#aaa] font-bold">About
+                                                                                 :</strong>
+                                                                        [[item.description]]
+                                                               </p>
+
+                                                      </figcaption>
+                                             </figure>
+                                    </li>
+
+                           </ul>
+                  </section>
+         </main>
+         <footer class="w-full h-[70vh] bg-[#0F3040] flex items-end justify-center flex-row relative">
+                  <video src="../../../CSS/Videos/Back-01.mp4"
+                           class="w-[100vw] bg-red-500 h-[90%] absolute bottom-0 left-0 z-[0] ABU-back-01" autoplay loop
+                           muted></video>
+                  <section
+                           class="ABU-footer-centent-section backdrop-blur-[2rem] z-[200] bg-[#111a] shadow-default flex flex-row items-center justify-center gap-2">
+                           <div class="ABU-source-list-box w-[15%] h-full bg-red-800"></div>
+                           <div class="ABU-icon-list-box w-[30%] h-full bg-red-700"></div>
+                           <div class="ABU-update-list-box w-[30%] h-full bg-red-600"></div>
+                           <div class="ABU-media-list-box w-[20%] h-full bg-red-400">
+                                    <ul class=""></ul>
+                           </div>
+                  </section>
+
+         </footer>
+
+         <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+         <script src="{% static 'Js/Vue.js/Vue.js' %}"></script>
+         <script src="{% static 'Js/zoomLock.js' %}"></script>
+         <script>
+                  const App = Vue.createApp({
+                           data() {
+                                    return {
+                                             personalSectionBack: "background-color: #464858",
+                                             images: [
+                                                      {
+                                                               url: "{% static 'Pictures/Personal/Barzin.jpg'%}",
+                                                               name: "Barzin",
+                                                               Age: 15,
+                                                               national: "Iranian",
+                                                               culture: "Islam",
+                                                               rule: "Developer",
+                                                               description: "Developer of this site. He was born in Iran, Mashhad city. He started coding at 12."
+                                                      },
+                                                      {
+                                                               url: "{% static 'Pictures/Personal/Rojan.jpg'%}",
+                                                               name: "Rojan",
+                                                               Age: 45,
+                                                               national: "Iranian",
+                                                               culture: "Islam",
+                                                               rule: "Artist",
+                                                               description: "Artist of this site. He was born in Iran, Mashhad city. He started coding at 12."
+                                                      }
+                                             ]
+                                    }
+                           }
+                  })
+                  App.config.compilerOptions.delimiters = ['[[', ']]']
+                  App.mount("#App_ABU");
+         </script>
+
+</body>
+
+</html>

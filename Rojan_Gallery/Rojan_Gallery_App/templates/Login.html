@@ -1,0 +1,208 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="{% static 'SVG/LandingPage.ico' %}" />
+  <link rel="stylesheet" href="{% static 'Full_File_Css_Styles.css' %}">
+  <title>Login\Signup</title>
+</head>
+
+<body>
+  <main class="main-container-login w-full h-[100vh] flex items-center justify-center" id="APP">
+    <article class="login-container rounded-[1rem] shadow-default backdrop-blur-[60px]">
+      <div
+        class="select-login-signup-login w-[80%] ml-[10%] h-[5vh] rounded-[1rem] pt-2 flex flex-row relative items-center justify-center">
+        <div class="login-option-login w-[50%] h-full flex items-center justify-center" v-on:click="setToggleToSignup">
+          <h2 class="text-white text-[1rem] font-[400] font-frank">Login</h2>
+        </div>
+        <div class="siginup-option-login w-[50%] h-full flex items-center justify-center"
+          v-on:click="setToggleToSignup">
+          <h2 class="text-white text-[1rem] font-[400] font-frank">Signup</h2>
+        </div>
+        <div class="w-[50%] h-full bg-[#36ADA350] rounded-[0.3rem] transition-200 absolute left-0"
+          :style="toggleBtnStyle">
+        </div>
+      </div>
+      <form method="POST" action="{% url 'login' %}"
+        class="w-full p-4 pt-8 h-[96%] rounded-[1rem] flex flex-col items-center" id="Login" id="loginForm"
+        v-show="isLogin">
+        {% csrf_token %}
+        <div class="input-field-box-login w-full h-[20%] mb-2">
+          <h4 class="w-full h-auto text-[1.2rem] font-[500] text-white font-gill">User email :</h4>
+          <input type="text"
+            class="w-[90%] h-[60%] ml-[5%] font-frank font-[500] rounded-[0.2rem] pl-3 text-[1.3rem] text-shadow-normal border-b-[#aaa] text-[#36ADA3] border-b-[1px] mt-2 transition-200 input-login-sign"
+            name="username" />
+        </div>
+        <div class="input-field-box-login w-full h-[20%] mb-2 relative">
+          <h4 class="w-full h-auto text-[1.2rem] font-[500] text-white font-gill">User password :</h4>
+          <input type="password" name="password"
+            class="w-[90%] h-[60%] ml-[5%] font-frank font-[500] rounded-[0.2rem] pl-3 text-[1.3rem] text-shadow-normal border-b-[#aaa] text-[#36ADA3] border-b-[1px] mt-2 transition-200 input-login-sign" />
+        </div>
+
+        <div class="sigin-box w-full h-[15%] flex  items-center justify-center flex-row gap-[3.3%]">
+          <button type="submit" class="bg-[#36ADA3] text-white shadow-default font-extrabold FMRTP w-[45%] rounded-[0.8rem] h-[70%]
+            shadow-normal hover:scale-[0.95] transition-200">Login</button>
+
+        </div>
+
+        <h3 class="w-full h-[6vh] flex items-center justify-center text-[1.6rem] font-[600] font-SANS text-white">OR
+        </h3>
+
+        <div class="other-ways-login w-full h-[40%] mb-2 flex items-center justify-center">
+          <ul class="w-[90%] h-full flex gap-4 flex-col">
+            <li
+              class="w-full h-[20%] bg-reg-900 rounded-[0.8rem] shadow-default bg-[#222a] flex justify-center items-center text-[1.3rem] text-white font-time font-[600] transition-200 hover:bg-[#2F578A] active:bg-[#36ADA3]">
+              Google</li>
+            <li
+              class="w-full h-[20%] bg-reg-900 rounded-[0.8rem] shadow-default bg-[#222a] flex justify-center items-center text-[1.3rem] text-white font-time font-[600] transition-200 hover:bg-[#2F578A] active:bg-[#36ADA3]">
+              X</li>
+            <li
+              class="w-full h-[20%] bg-reg-900 rounded-[0.8rem] shadow-default bg-[#222a] flex justify-center items-center text-[1.3rem] text-white font-time font-[600] transition-200 hover:bg-[#2F578A] active:bg-[#36ADA3]">
+              Yahoo</li>
+          </ul>
+        </div>
+
+      </form>
+      <form method="POST" action="{% url 'signup' %}"
+        class="w-full p-4 h-[96%] rounded-[1rem] flex flex-col items-center gap-5" id="Login" id="loginForm"
+        v-show="!isLogin">
+        {% csrf_token %}
+        <div class="input-field-box-login w-full h-[15%] mb-2">
+          <h4 class="w-full h-auto text-[1.2rem] font-[500] text-white font-gill">User name :</h4>
+          <input type="text" name="username"
+            class="w-[90%] h-[60%] ml-[5%] font-frank font-[500] rounded-[0.2rem] pl-3 text-[1.3rem] text-shadow-normal border-b-[#aaa] text-[#36ADA3] border-b-[1px] mt-2 transition-200 input-login-sign" />
+        </div>
+        <div class="input-field-box-login w-full h-[15%] mb-2">
+          <h4 class="w-full h-auto text-[1.2rem] font-[500] text-white font-gill">User lastname :</h4>
+          <input type="text" name="lastname"
+            class="w-[90%] h-[60%] ml-[5%] font-frank font-[500] rounded-[0.2rem] pl-3 text-[1.3rem] text-shadow-normal border-b-[#aaa] text-[#36ADA3] border-b-[1px] mt-2 transition-200 input-login-sign" />
+        </div>
+        <div class="input-field-box-login w-full h-[15%] mb-2 relative">
+          <h4 class="w-full text-[1.2rem] font-[500] text-white font-gill">User password :</h4>
+          <input type="password" name="password"
+            class="w-[90%] h-[60%] ml-[5%] font-frank font-[500] rounded-[0.2rem] pl-3 text-[1.3rem] text-shadow-normal border-b-[#aaa] text-[#36ADA3] border-b-[1px] mt-2 transition-200 input-login-sign"
+            v-on:keyup="isOkay" v-model="password" />
+          <div class="error-box pr-4 right-2 absolute top-8 h-[60%] p-2 pl-5 flex-col justify-start items-end">
+            <p class="error-text type1 font-frank" :style="numericS">C Number</p>
+            <p class="error-text type2 font-frank" :style="captalS">C Captal</p>
+            <p class="error-text type3 font-frank" :style="singS">C Sign</p>
+          </div>
+        </div>
+        <div class="input-field-box-login w-full h-[15%] mb-2 relative">
+          <h4 class="w-full h-auto text-[1.2rem] font-[500] text-white font-gill">Repeat user password :</h4>
+          <input type="password" v-on:keyup="checkPassword" v-model="rePassword"
+            class="w-[90%] h-[60%] ml-[5%] font-frank font-[500] rounded-[0.2rem] pl-3 text-[1.3rem] text-shadow-normal border-b-[#aaa] text-[#36ADA3] border-b-[1px] mt-2 transition-200 input-login-sign" />
+          <div class="error-box  w-[10vw] right-5 absolute top-12 h-[40%] p-2 pl-5 flex-col justify-center items-end">
+            <p class="error-text type3 font-frank" :style="bothSame">Same</p>
+          </div>
+        </div>
+
+        <div class="input-field-box-login w-full h-[15%] mb-2 relative">
+          <h4 class="w-full h-auto text-[1.2rem] font-[500] text-white font-gill">User birth date :</h4>
+          <input type="date" v-on:input="checkFieldDate" v-model="userBthDate" name="birthdate"
+            class="w-[90%] h-[60%] ml-[5%] font-frank font-[500] rounded-[0.2rem] pl-3 text-[1.3rem] text-shadow-normal border-b-[#aaa] text-[#36ADA3] border-b-[1px] mt-2 transition-200 input-login-sign" />
+          <div
+            class="error-box-email w-[10vw] right-0 absolute top-8 flex h-[40%] p-2 pl-5 flex-col justify-start items-center">
+            <p class="error-text type3 font-frank"></p>
+          </div>
+        </div>
+        <div class="sigin-box w-full h-[15%] flex  items-center justify-center flex-row gap-[3.3%]">
+          <button type="submit" class="bg-[#36ADA3] text-white shadow-default font-extrabold FMRTP w-[45%] rounded-[0.8rem] h-[70%]
+            shadow-normal hover:scale-[0.95] transition-200">Siginin</button>
+          <button type="reset" class="bg-[#36ADA3] text-white shadow-default font-extrabold FMRTP w-[45%] rounded-[0.8rem] h-[70%]
+            shadow-normal hover:scale-[0.95] transition-200">Reset</button>
+
+        </div>
+      </form>
+      {% if error %}
+      <footer
+        class="w-full h-auto flex items-center justify-center absolute bottom-1 right-0 rounded-[0.8rem] transition-200">
+        <p class="font-bold text-[1.2rem] p-2 text-shdaow-normal text-[#FF6A1C]">{{ error }}</p>
+      </footer>
+      {% endif %}
+    </article>
+  </main>
+
+  <script src="{% static 'Js/Vue.js/Vue.js' %}"></script>
+  <script src="{% static 'Js/zoomlock.js' %}"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script>
+    const app = Vue.createApp({
+      data() {
+        return {
+          sessionChangedLogin: 0,
+          toggleBtnStyle: '',
+          isLogin: true,
+          numericS: 'color:#ff573a;',
+          singS: 'color:#ff573a;',
+          captalS: 'color:#ff573a;',
+          password: '',
+          rePassword: '',
+          bothSame: 'color:#ff573a;',
+          userBthDate: '',
+          isPassOkay: false,
+          isUserNameOkay: false,
+          isUserBithDateOkay: false,
+          isUserEmailOkay: false
+        }
+      },
+      methods: {
+        setToggleToSignup() {
+          if (this.sessionChangedLogin % 2 == 0) {
+            this.sessionChangedLogin++
+            this.toggleBtnStyle = 'transform:translateX(100%)'
+            this.isLogin = false
+          } else {
+            this.sessionChangedLogin++
+            this.toggleBtnStyle = 'transform:translateX(0%)'
+            this.isLogin = true
+          }
+        },
+        isOkay() {
+          if (/[A-Z]/.test(this.password)) {
+            this.captalS = 'color:yellowgreen'
+          } else {
+            this.captalS = 'color:#ff573a'
+          }
+          if (/[0-9]/.test(this.password)) {
+            this.numericS = 'color:yellowgreen'
+          } else {
+            this.numericS = 'color:#ff573a'
+          }
+          if (/[!@#$%^&*(),.?":{}|<>]/.test(this.password)) {
+            this.singS = 'color:yellowgreen'
+          } else {
+            this.singS = 'color:#ff573a'
+          }
+        },
+        checkPassword() {
+          if (this.password == this.rePassword) {
+            this.bothSame = 'color:yellowgreen;'
+          } else {
+            this.bothSame = 'color:#ff573a;'
+          }
+          if (/[A-Z]/.test(this.password) && /[0-9]/.test(this.password) && /[!@#$%^&*(),.?":{}|<>]/.test(this.password) && this.password == this.rePassword) {
+            this.isPassOkay = true
+          } else {
+            this.isPassOkay = false
+          }
+        },
+        checkFieldDate() {
+          if (this.userBthDate != '') {
+            this.isUserBithDateOkay = true
+          } else {
+            this.isUserBithDateOkay = false
+          }
+        }
+      }
+    })
+
+    app.mount('#APP')
+  </script>
+</body>
+
+</html>

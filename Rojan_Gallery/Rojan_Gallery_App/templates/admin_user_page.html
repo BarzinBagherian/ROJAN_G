@@ -1,0 +1,261 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="../../CSS/SVGs/Icon-SVG.svg" />
+  <link rel="stylesheet" href="{% static 'Full-File-Css-Styles.css' %}">
+  <title>Rojan Gallery</title>
+</head>
+
+<body id="app">
+  <header
+    class="g-header-section w-full h-[95vh] relative shadow-default flex items-center justify-center shadow-default">
+    <section
+      class="header-bar-section h-[8vh] w-full transition-200 fixed top-0 right-0 backdrop-blur-[50px] flex flex-row items-center justify-center">
+      <div class="g-menubar w-[3.5rem] h-full flex items-center p-2 mr-3 absolute right-2">
+        <img src="{% static 'SVG/Menu-9B8EC7.svg' %}" alt="Menu"
+          class="w-full hover:scale-[0.95] transition-200 active:translate-x-[-20px]" v-on:click="showMenuNav" />
+      </div>
+      <div class="g-menubar-side w-[3.5rem] h-full flex items-center p-2 ml-3 fixed left-0">
+        <img src="{% static 'SVG/Menu-B4D3D9.svg' %}" alt="Menu"
+          class="w-full hover:scale-[0.95] transition-200 active:translate-x-[20px]" v-on:click="showMenuAside" />
+      </div>
+      <div class="g-title-section-web-page-name h-full w-auto">
+        <h1
+          class="g-title-web-page-name text-[3.2rem] h-[8vh] font-[600] flex items-center justify-center gap-2 flex-row">
+          <b><strong><span class="flex items-center justify-center pb-1">ROJAN</span></strong></b>
+          <img src="{% static 'SVG/Icon-SVG.svg' %}" alt=""
+            class="w-[3rem] h-[3rem] float-left bg-[#F2EAE0] rounded-[50%] p-2" />
+        </h1>
+      </div>
+    </section>
+    <section class="g-web-page-un-title absolute left-2 pl-2 flex flex-col items-start justify-center">
+      <h2 class="g-welcome-to text-[2.6rem] flex justify-start pl-5 text-[#B4D3D9] FMRTP">Welcome to</h2>
+      <h1 class="w-full flex justify-center pl-5 text-[3rem] g-title-web-page-name">
+        <b><strong><span>ROJAN</span></strong></b>
+      </h1>
+      <h2 class="g-gallery-un-title text-[2.6rem] flex justify-end text-[#B4D3D9] FMRTP">Gallery</h2>
+    </section>
+  </header>
+  <main
+    class="g-main-container w-full h-auto min-h-[80vh] mt-[-1rem] pt-[5rem] bg-gradient-to-r from-fuchsia-400 to-violet-400 relative">
+    <section class="web-page-information w-full h-auto flex flex-row items-center justify-center">
+      <ul
+        class="g-information-list w-full bg-pink-500 shadow-default flex iformation-items-list items-center justify-center gap-4">
+        <li class="information-item h-full flex flex-col" v-for="(item, index) in galleryViewList">
+          <h4
+            class="g-info-title w-full h-[60%] font-normal OMRTP flex items-end justify-center text-[#F2EAE0] text-shadow-normal information-title-text">
+            [[ item.title ]]</h4>
+          <h3
+            class="g-information-value flex-row flex items-center gap-1 font-frank font-[500] justify-center w-full h-[40%] information-value-text text-shadow-normal text-[2.6vw] text-[#F2EAE0]">
+            [[ item.value ]]<span class="DD" v-if="item.isMore">+</span></h3>
+          <hr class="line-bet-h4-h3" v-if="index < galleryViewList.length - 1" />
+        </li>
+      </ul>
+    </section>
+
+    <nav class="g-navbar-section transition-200 shadow-default backdrop-blur-[15px] bg-[#B4D3D964] fixed"
+      :id="translateNav"></nav>
+
+    <aside
+      class="g-aside-section h-[92vh] shadow-reverse z-[600] fixed bottom-0 flex items-center justify-start flex-col rounded-tr-[1rem] rounded-br-[1rem] left-0 transition-200 bg-purple-400 "
+      :style="asideTranslate">
+      <div class="g-aside-back-accountimg-section w-[5rem] relative right-0 w-full h-[3rem] pb-3">
+        <h3 class="h-[5rem] p-2 pl-5 flex items-center justify-start text-white text-shadow-normal font-600 FMRTP">
+          {% if user.is_authenticated %}{{ user.username }}{% else %}Guest{% endif %}</h3>
+        <img src="{% static 'SVG/Back-F2EAE0.svg' %}" alt="Back"
+          class="w-[3rem] absolute right-2 top-[1rem] hover:scale-[0.95] transition-200 active:rotate-180"
+          v-on:click="showMenuAside" />
+      </div>
+      <hr class="g-aside-header-hr w-[80%] mt-7 mb-3" />
+      <div class="g-aside-options-list w-full rounded-[1rem]" style="height: calc(82vh - 3rem);">
+        <ul class="g-aside-list w-full h-full pt-6 pb-6">
+          <li
+            class="w-[90%] h-[8vh] flex items-center justify-center p-2 bg-gradient-to-bl from-fuchsia-400 to-violet-400 rounded-[0.8rem] mb-6 ml-[5%] shadow-default hover:scale-[0.95] active:from-[#BDA6CE] active:to-[#BDA6CE] transition-200">
+            <img src="{% static 'SVG/Login-B4D3D9.svg' %}" alt="Loading..."
+              class="g-aside-item-icon h-[60%] flex items-center justify-center" />
+            <h4 class="h-[60%] text-[110%] text-[#B4D3D9] flex items-center justify-center font-frank font-[600] pl-4">
+              Signin OR Login</h4>
+          </li>
+          <li
+            class="w-[90%] h-[8vh] flex items-center justify-center p-2 bg-gradient-to-bl from-fuchsia-400 to-violet-400 rounded-[0.8rem] mb-6 ml-[5%] shadow-default hover:scale-[0.95] active:from-[#BDA6CE] active:to-[#BDA6CE] transition-200">
+            <img src="{% static 'SVG/Dashboard-B4D3D9.svg' %}" alt="Loading..."
+              class="g-aside-item-icon h-[60%] flex items-center justify-center" />
+            <h4 class="h-[60%] text-[110%] text-[#B4D3D9] flex items-center justify-center font-frank font-[600] pl-4">
+              dashboard</h4>
+          </li>
+          <li
+            class="w-[90%] h-[8vh] flex items-center justify-center p-2 bg-gradient-to-bl from-fuchsia-400 to-violet-400 rounded-[0.8rem] mb-6 ml-[5%] shadow-default hover:scale-[0.95] active:from-[#BDA6CE] active:to-[#BDA6CE] transition-200">
+            <img src="{% static 'SVG/Date-B4D3D9.svg' %}" alt="Loading..."
+              class="g-aside-item-icon h-[60%] flex items-center justify-center" />
+            <h4 class="h-[60%] text-[110%] text-[#B4D3D9] flex items-center justify-center font-frank font-[600] pl-4">
+              Date</h4>
+          </li>
+          <li
+            class="w-[90%] h-[8vh] flex items-center justify-center p-2 bg-gradient-to-bl from-fuchsia-400 to-violet-400 rounded-[0.8rem] mb-6 ml-[5%] shadow-default hover:scale-[0.95] active:from-[#BDA6CE] active:to-[#BDA6CE] transition-200">
+            <img src="{% static 'SVG/Filter-B4D3D9.svg' %}" alt="Loading..."
+              class="g-aside-item-icon h-[60%] flex items-center justify-center" />
+            <h4 class="h-[60%] text-[110%] text-[#B4D3D9] flex items-center justify-center font-frank font-[600] pl-4">
+              Filter</h4>
+          </li>
+          <li
+            class="w-[90%] h-[8vh] flex items-center justify-center p-2 bg-gradient-to-bl from-fuchsia-400 to-violet-400 rounded-[0.8rem] mb-6 ml-[5%] shadow-default hover:scale-[0.95] active:from-[#BDA6CE] active:to-[#BDA6CE] transition-200">
+            <img src="{% static 'SVG/Artist-B4D3D9.svg' %}" alt="Loading..."
+              class="g-aside-item-icon h-[60%] flex items-center justify-center" />
+            <h4 class="h-[60%] text-[110%] text-[#B4D3D9] flex items-center justify-center font-frank font-[600] pl-4">
+              Artists</h4>
+          </li>
+          <li
+            class="w-[90%] h-[8vh] flex items-center justify-center p-2 bg-gradient-to-bl from-fuchsia-400 to-violet-400 rounded-[0.8rem] mb-6 ml-[5%] shadow-default hover:scale-[0.95] active:from-[#BDA6CE] active:to-[#BDA6CE] transition-200">
+            <a href="{% url 'about-us' %}" class="w-full h-full flex items-center justify-center flex-row">
+              <img src="{% static 'SVG/About-us-B4D3D9.svg' %}" alt="Loading..."
+                class="g-aside-item-icon h-[60%] flex items-center justify-center" />
+              <h4
+                class="h-[60%] text-[110%] text-[#B4D3D9] flex items-center justify-center font-frank font-[600] pl-4">
+                About us</h4>
+            </a>
+          </li>
+          <li
+            class="w-[90%] h-[8vh] flex items-center justify-center p-2 bg-gradient-to-bl from-fuchsia-400 to-violet-400 rounded-[0.8rem] mb-6 ml-[5%] shadow-default hover:scale-[0.95] active:from-[#BDA6CE] active:to-[#BDA6CE] transition-200">
+            <img src="{% static 'SVG/Privacy-B4D3D9.svg' %}" alt="Loading..."
+              class="g-aside-item-icon h-[60%] flex items-center justify-center" />
+            <h4 class="h-[60%] text-[110%] text-[#B4D3D9] flex items-center justify-center font-frank font-[600] pl-4">
+              Privacy & Black line</h4>
+          </li>
+        </ul>
+      </div>
+    </aside>
+    <article class="g-article-section w-[95%] ml-[2.5%] mt-[3rem] h-full rounded-[0.5rem]">
+      <ul class="g-gallery-section w-full rounded-[0.5rem] p-4 pt-6 columns-2 md:columns-3 lg:columns-4 gap-4">
+        <li v-for="item in imgaeItemsList"
+          class="g-gallery-item break-inside-avoid mb-4 rounded-[0.5rem] shadow-default hover:scale-[0.95] hover-shadow transition-200 overflow-hidden">
+          <figure class="relative FIGURE">
+            <img :src="item.src" alt="Loading..." class="w-full rounded-[0.5rem]" />
+            <figcaption class="absolute flex flex-col top-0 left-0 w-full h-full FIG transition-200">
+              <div
+                class="g-item-name-artist-name-box z-[150] p-1 flex gap-5 flex-row items-center justify-start pl-2 pt-2 relative">
+                <h5 class="text-white FIGCAPTEXT font-[600] font-frank text-shadow-normal">Name : [[ item.name ]]</h5>
+                <h5 class="text-white FIGCAPTEXT font-[600] font-frank text-shadow-normal">
+                  Artist :
+                  [[ item.artist ]]
+                </h5>
+                <img :src="item.artistAvatar" alt="Avatar"
+                  class="w-[3rem] h-[3rem] rounded-[1rem] absolute right-2 top-2 rounded-tr-[5px] g-artist-avatar-hovering shadow-default border-[1px] border-[#999a] AVT" />
+              </div>
+              <div class="download-box-g-item">
+              </div>
+              <div
+                class="g-item-view-date absolute z-[150] bottom-0 h-[20%] w-full flex gap-5 flex-row items-end p-1 justify-start">
+                <h5 class="text-white FIGCAPTEXT font-[600] font-frank text-shadow-normal pl-2 pb-2">
+                  View :
+                  [[ item.view ]]
+                </h5>
+                <h5 class="text-white FIGCAPTEXT font-[600] font-frank text-shadow-normal pb-2 pl-1">Date : [[ item.date
+                  ]]
+                </h5>
+                <a href="Edit.html" class="flex flex-row items-center justify-center gap-0 absolute right-1">
+                  <p class="text-white font-extrabold font-SANS text-shadow-normal pr-2 pb-2 pl-3"></p>
+                  <span class=" mr-2 mb-2 ml-3">&#9999;</span>
+                </a>
+              </div>
+              <div class="shadow w-full h-[100%] bg-[#000a] absolute top-0 right-0 z-[15]"></div>
+            </figcaption>
+            <img alt="Avatar"
+              class="g-artist-avatar-image w-[2.3rem] h-[2.3rem] rounded-tr-[1rem] absolute bottom-0 left-0 transition-200"
+              :src="item.artistAvatar" />
+          </figure>
+        </li>
+      </ul>
+    </article>
+  </main>
+
+  <script src="{% static 'Js/Vue.js/Vue.js' %}"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="{% static 'Js/zoomLock.js' %}"></script>
+  <script>
+    const app = Vue.createApp({
+      data() {
+        return {
+          galleryViewList: [
+            { title: 'View', value: '99', isMore: true },
+            { title: 'Active users', value: '365', isMore: false },
+            { title: 'Photo', value: '999', isMore: true },
+            { title: 'Artist', value: '56', isMore: false }
+          ],
+          translateNav: 'openNav',
+          sessionNavMenuChanges: 0,
+          asideTranslate: 'transform: translateX(-110%)',
+          sessionAsideMenuChanges: 0,
+          headerSectionHeight: 'transform: translateY(0)',
+          isSideNavOpen: true,
+          navHaveClosedByAside: false,
+          isAsideOpen: false,
+          imgaeItemsList: [
+            { name: 'Winter', artist: 'Rojan', date: '2/2/2000', src: "{% static 'Pictures/GalleryItems/1.jpg' %}", view: 100, artistAvatar: "{% static 'Pictures/GalleryItems/1.jpg' %}" },
+            { name: 'Winter', artist: 'Rojan', date: '2/2/2000', src: "{% static 'Pictures/GalleryItems/2.jpg' %}", view: 100, artistAvatar: "{% static 'Pictures/GalleryItems/1.jpg' %}" },
+            { name: 'Winter', artist: 'Rojan', date: '2/2/2000', src: "{% static 'Pictures/GalleryItems/3.jpg' %}", view: 100, artistAvatar: "{% static 'Pictures/GalleryItems/1.jpg' %}" },
+            { name: 'Winter', artist: 'Rojan', date: '2/2/2000', src: "{% static 'Pictures/GalleryItems/4.jpg' %}", view: 100, artistAvatar: "{% static 'Pictures/GalleryItems/1.jpg' %} " },
+            { name: 'Winter', artist: 'Rojan', date: '2/2/2000', src: "{% static 'Pictures/GalleryItems/5.jpg' %}", view: 100, artistAvatar: "{% static 'Pictures/GalleryItems/1.jpg' %} " },
+            { name: 'Winter', artist: 'Rojan', date: '2/2/2000', src: "{% static 'Pictures/GalleryItems/6.jpg' %}", view: 100, artistAvatar: "{% static 'Pictures/GalleryItems/1.jpg' %}" },
+            { name: 'Winter', artist: 'Rojan', date: '2/2/2000', src: "{% static 'Pictures/GalleryItems/7.jpg' %}", view: 100, artistAvatar: "{% static 'Pictures/GalleryItems/1.jpg' %} " },
+            { name: 'Winter', artist: 'Rojan', date: '2/2/2000', src: "{% static 'Pictures/GalleryItems/8.jpg' %}", view: 100, artistAvatar: "{% static 'Pictures/GalleryItems/1.jpg' %} " },
+            { name: 'Winter', artist: 'Rojan', date: '2/2/2000', src: "{% static 'Pictures/GalleryItems/9.jpg' %}", view: 100, artistAvatar: "{% static 'Pictures/GalleryItems/1.jpg' %}" },
+            { name: 'Winter', artist: 'Rojan', date: '2/2/2000', src: "{% static 'Pictures/GalleryItems/10.jpg' %}", view: 100, artistAvatar: "{% static 'Pictures/GalleryItems/1.jpg' %}" },
+            { name: 'Winter', artist: 'Rojan', date: '2/2/2000', src: "{% static 'Pictures/GalleryItems/11.jpg' %}", view: 100, artistAvatar: "{% static 'Pictures/GalleryItems/1.jpg' %} " },
+            { name: 'Winter', artist: 'Rojan', date: '2/2/2000', src: "{% static 'Pictures/GalleryItems/12.jpg' %}", view: 100, artistAvatar: "{% static 'Pictures/GalleryItems/1.jpg' %}" }
+          ]
+        }
+      },
+      methods: {
+        showMenuNav() {
+          if (!this.isAsideOpen) {
+            if (this.sessionNavMenuChanges % 2 != 0) {
+              this.translateNav = 'openNav'
+              this.sessionNavMenuChanges++
+              this.isSideNavOpen = true
+            } else {
+              this.translateNav = 'closeNav'
+              this.sessionNavMenuChanges++
+              this.isSideNavOpen = false
+            }
+          }
+        },
+        showMenuAside() {
+          if (this.sessionAsideMenuChanges % 2 == 0) {
+            this.asideTranslate = 'transform: translateX(0)'
+            this.sessionAsideMenuChanges++
+            if (this.isSideNavOpen) {
+              this.showMenuNav()
+              this.navHaveClosedByAside = true
+            } else {
+              this.isAsideOpen = true
+            }
+          } else {
+            this.asideTranslate = 'transform: translateX(-110%)'
+            this.sessionAsideMenuChanges++
+            this.isAsideOpen = false
+            if (this.navHaveClosedByAside) {
+              this.showMenuNav()
+              this.navHaveClosedByAside = false
+            }
+          }
+        },
+        closeMenuAside() {
+          this.asideTranslate = 'transform: translateX(-41vw)'
+          this.asideShadowBoxTranslate = 'transform: translateX(-100vw)'
+          this.sessionAsideMenuChanges++
+          this.headerSectionHeight = 'transform: translateY(0)'
+        }
+      }
+    })
+    app.config.compilerOptions.delimiters = ['[[', ']]']
+
+    app.mount('#app')
+  </script>
+</body>
+
+</html>

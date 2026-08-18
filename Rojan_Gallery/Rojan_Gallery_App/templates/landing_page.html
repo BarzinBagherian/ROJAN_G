@@ -1,0 +1,121 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+         <meta charset="UTF-8">
+         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+         <link rel="icon" href="{% static 'SVG/LandingPage.ico' %}" />
+         <link rel="stylesheet" href="{% static 'Full_File_Css_Styles.css' %}">
+         <title>Welcom to ROJAN Gallery</title>
+</head>
+
+<body class="landing-body-container" id="APP">
+
+         <header class="header-container w-full h-[5vh] backdrop-blur-[15px] flex flex-row relative"
+                  :style="{backgroundColor : SPA_BACK_COLORs}">
+                  <div class="optionbar-landing h-full">
+                           <ul class="option-list-landing w-full h-full h-full pl-2 pr-2 flex flex-row gap-3">
+                                    <li class="options-item-landing w-[17%] h-full flex items-center justify-center text-white font-[500] rounded-[0.3rem] transition-200 hover:scale-[0.95] hover:text-[#999] active:text-[#F39E60] shadow-left-hover"
+                                             v-for="item in optionList" :key="item">
+                                             [[ item ]]
+                                    </li>
+                           </ul>
+                  </div>
+                  <div class='mode-light-dark-landing w-[6vw] h-full absolute right-3'>
+                           <img :src="themeIcon" alt="Mode status"
+                                    class="mode-icon h-full hover:rotate-360 absolute right-2 transition-200"
+                                    v-on:click="changeTheme">
+                  </div>
+         </header>
+         <main class='main-container w-full h-[95vh] flex items-center justify-center flex-col'>
+                  <h1 class='Title-hub-landing text-[3rem] text-white flex items-center justify-center gap-2 backdrop-blur-[30px] p-5 rounded-[1rem]'
+                           :style="{backgroundColor:SPA_BACK_COLOR}">
+                           Welcome
+                           to
+                           <b>
+                                    <strong>
+                                             <span
+                                                      class='text-[#000] w-[15rem] TIT flex items-center justify-center rounded-[1rem] fill-mrt-p'>ROJAN</span>
+                                    </strong>
+                           </b>
+                           &nbsp;gallery
+                  </h1>
+                  <h4 class="title-explain-landing w-auto pr-3 rounded-[0.6rem] h-auto pt-5 pl-3 pb-4 flex absolute bottom-0 left-0 items-start justify-center flex-col text-[1rem] text-white border-b-[8px] gap-1 backdrop-blur-[20px] border-l-[8px]"
+                           v-bind:style="{ borderColor: BORDER_COLOR, borderBottomLeftRadius: '0', backgroundColor: SPA_BACK_COLOR }">
+                           Power by Brance Co.
+                           <br>
+                           <span
+                                    class="text-[0.8rem] p-1 rounded-[0.3rem] text-black TIT flex items-center justify-center pb-1">
+                                    Spancered by Barzin_B
+                           </span>
+                  </h4>
+                  <div class="option-button-landing w-auto h-auto rounded-[1rem] p-3 flex gap-3 pt-[5vh]"
+                           :style="{ borderTopLeftRadius : '0', borderopRightRadius : '0'}">
+                           <a href="Gallery Page/normal_user_page.html">
+                                    <button class="continue-landing landingBTN h-full font-frank bg-linear-to-tr text-white text-shadow-normal from-[#F39E60] to-[#7C444F] p-4 rounded-[0.6rem] hover:scale-[0.95] transition-200 shadow-default hover-shadow active:bg-linear active:from-[#7C444F] active:to-[#F39E60]"
+                                             title="Continue to page">
+                                             Continue without login
+                                    </button>
+                           </a>
+                           <a href="{% url 'login' %}"><button
+                                             class="login-button-landing landingBTN font-frank h-full bg-linear-to-tr text-white text-shadow-normal from-[#9F5255] to-[#E16A54] p-4 rounded-[0.6rem] hover:scale-[0.95] transition-200 shadow-default hover-shadow active:bg-linear active:from-[#E16A54] active:to-[#9F5255]"
+                                             title="Login/Signup">
+                                             Login OR
+                                             Signup
+                                    </button>
+                  </div></a>
+                  </div>
+         </main>
+         <footer class="footer-landing w-full h-auto absolute bottom-0 left-0 p-2">
+                  <h5 class="text-[1rem] text-rose-600 text-shadow-normal">
+                           Privacy & black line
+                  </h5>
+         </footer>
+
+
+         <script src="{% static 'Js/Vue.js/Vue.js' %}"></script>
+         <script src="{% static 'Js/zoomlock.js' %}"></script>
+         <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+         <script>
+                  const optionList = Vue.createApp({
+                           data() {
+                                    return {
+                                             optionList: ["About us", "How to", "Setting", "Trnaslate"],
+                                             isThemeDark: false,
+                                             sessionChanged: 0,
+                                             themeIcon: "{% static 'SVG/Sun FFF.svg' %}",
+                                             BORDER_COLOR: "#777a",
+                                             SPA_BACK_COLOR: "#aaa5"
+                                    }
+                           },
+                           methods: {
+                                    changeTheme() {
+                                             if (this.sessionChanged % 2 == 0) {
+                                                      this.sessionChanged++;
+                                                      setTimeout(() => {
+                                                               this.themeIcon = "{% static 'SVG/Moon FFF.svg' %}";
+                                                               this.isThemeDark = true;
+                                                               this.BORDER_COLOR = "#111a";
+                                                               this.SPA_BACK_COLOR = "#2222";
+                                                      }, 200)
+                                             } else {
+
+                                                      setTimeout(() => {
+                                                               this.themeIcon = "{% static 'SVG/Sun FFF.svg' %}";
+                                                               this.isThemeDark = false;
+                                                               this.BORDER_COLOR = "#777a";
+                                                               this.SPA_BACK_COLOR = "#aaa5";
+                                                      }, 200)
+                                                      this.sessionChanged++;
+                                             }
+                                    }
+                           }
+                  })
+                  optionList.config.compilerOptions.delimiters = ['[[', ']]']
+                  optionList.mount("#APP");
+         </script>
+</body>
+
+</html>

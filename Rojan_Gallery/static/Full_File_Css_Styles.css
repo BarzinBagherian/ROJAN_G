@@ -1,0 +1,618 @@
+* {
+         user-select: none !important;
+}
+
+/* Fonts */
+
+@font-face {
+         font-family: Outline-MRT-P;
+         src: url("Fonts/PASHTU\ OUTLINE_MRT.TTF");
+}
+
+@font-face {
+         font-family: Fill-MRT-P;
+         src: url('Fonts/PASHTU\ STAR_MRT.TTF');
+}
+
+/* Others */
+
+.OMRTP {
+         font-family: Outline-MRT-P;
+}
+
+.FMRTP {
+         font-family: Fill-MRT-P;
+}
+
+.ABU-image {
+         background-size: contain;
+         background-origin: content-box;
+}
+
+.DD {
+         font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+}
+
+.shadow-bottom {
+         box-shadow: 0px 3px 5px #000;
+}
+
+.landing-body-container {
+         background: linear-gradient(to top, #3337, #0007), url("Pictures/Desktop-Background.jpg");
+         background-size: cover;
+         background-repeat: no-repeat;
+}
+
+.Title-hub-landing {
+         font-family: Outline-MRT-P;
+}
+
+.transition-200 {
+         transition: all ease 200ms;
+}
+
+.shadow-default {
+         box-shadow: -3px 3px 5px #000;
+}
+
+.shadow-reverse {
+         box-shadow: 3px 3px 5px #000;
+}
+
+.hover-shadow:hover {
+         box-shadow: -7px 7px 9px #000;
+}
+
+.g-header-section {
+         background: linear-gradient(to bottom, #0006, #9b8ec788), url("Pictures/gallery-header-background-2.jpg");
+         background-size: cover;
+         background-repeat: no-repeat;
+         border-bottom-left-radius: 1rem;
+         border-bottom-right-radius: 1rem;
+}
+
+#app::-webkit-scrollbar {
+         width: 0.4rem;
+         background: linear-gradient(to top right, #9B8EC7, #B4D3D9);
+         position: absolute;
+}
+
+#app::-webkit-scrollbar-thumb {
+         background: #BDA6CE;
+         box-shadow: 0px 0px 5px #000;
+}
+
+.ABU-card {
+         width: 26%;
+}
+
+.g-title-web-page-name {
+         background: linear-gradient(90deg, #9B8EC7, #B4D3D9);
+         -webkit-background-clip: text;
+         background-clip: text;
+         color: transparent;
+         filter: drop-shadow(-1px 1px 2px #000);
+         animation: background-changer infinite 5s linear;
+}
+
+.g-web-page-un-title {
+         width: 40%;
+         height: 75%;
+}
+
+.g-article-section {
+         box-shadow: inset 0 0 20px 5px #000;
+         overflow-y: scroll;
+}
+
+.g-gallery-section::after {
+         content: "";
+         display: table;
+         clear: both;
+}
+
+.header-bar-section {
+         z-index: 999;
+}
+
+.FIG:focus {
+         opacity: 1 !important;
+}
+
+.FIG:hover {
+         opacity: 1 !important;
+}
+
+.FIG {
+         opacity: 0;
+}
+
+.FIGCAPTEXT {
+         font-size: 120%;
+}
+
+@keyframes background-changer {
+         0% {
+                  background-position: 0% 0%;
+         }
+
+         25% {
+                  background-position: 100% 0%;
+         }
+
+         50% {
+                  background-position: 100% 100%;
+         }
+
+         75% {
+                  background-position: 0% 100%;
+         }
+
+         100% {
+                  background-position: 0% 0%;
+         }
+}
+
+.TIT {
+         background: linear-gradient(0deg, #ff573a, #ffaf76);
+         background-size: 200% 200%;
+         animation: background-changer 5s infinite linear;
+}
+
+.font-frank {
+         font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.text-shadow-normal {
+         text-shadow: -2px 2px 5px #000;
+}
+
+.fill-mrt-p {
+         font-family: Fill-MRT-P;
+}
+
+.shadow-left-hover:hover {
+         box-shadow: -4px 2px 2px #999;
+}
+
+.shadow-left-hover:active {
+         box-shadow: -4px 2px 2px #F39E60;
+
+}
+
+.main-container-login {
+         background: linear-gradient(to top, #3337, #0007), url("Pictures/LoginPageBackground.jpg");
+         background-size: cover;
+         background-repeat: no-repeat;
+}
+
+.login-container {
+         width: 50%;
+         height: 80%;
+}
+
+.optionbar-landing {
+         width: 60%;
+}
+
+.mode-icon {
+         padding: 6px;
+}
+
+.Title-hub-landing {
+         flex-direction: row;
+}
+
+.option-button-landing {
+         flex-direction: row;
+}
+
+.landingBTN {
+         width: 15vw;
+}
+
+.footer-landing {
+         display: none;
+}
+
+.input-login-sign:hover {
+         border-color: #232F72;
+}
+
+.input-login-sign:focus {
+         outline: none;
+         border-color: #36ADA3;
+}
+
+.font-SANS {
+         font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.information-value-text {
+         font-size: 2.6vw;
+         margin-top: -1.5rem;
+}
+
+.information-title-text {
+         font-size: 3vw;
+}
+
+.iformation-items-list {
+         flex-direction: row;
+         height: 20vh;
+}
+
+.information-item {
+         width: 25%;
+}
+
+.g-aside-section {
+         width: 20vw;
+}
+
+.g-navbar-section {
+         width: 4rem;
+         height: 50vh;
+         right: 0;
+         top: 25vh;
+         border-bottom-left-radius: 1rem;
+         border-top-left-radius: 1rem;
+}
+
+.g-footer-section {
+         position: fixed;
+         bottom: 0;
+}
+
+#closeNav {
+         transform: translateX(100%);
+}
+
+#openNav {
+         transform: translateX(0);
+}
+
+.line-bet-h4-h3 {
+         display: none;
+}
+
+.g-aside-header-hr {
+         border-radius: 2rem;
+         border: 0.5px solid transparent;
+         border-image: linear-gradient(to right, #f2eae008, #b4d3d9b1, #BDA6CE, #b4d3d9b1, #f2eae008) 1;
+}
+
+.g-aside-list {
+         overflow-y: scroll;
+}
+
+.g-aside-list::-webkit-scrollbar {
+         width: 0.4rem;
+         background-color: #9B8EC7;
+         position: absolute;
+}
+
+.g-aside-list::-webkit-scrollbar-thumb {
+         background: #BDA6CE;
+         box-shadow: 0px 0px 5px #000;
+}
+
+.g-aside-options-list {
+         mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 90%, transparent 100%);
+         -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 90%, transparent 100%);
+         overflow-y: auto;
+         scrollbar-width: none;
+}
+
+.g-aside-options-list::-webkit-scrollbar {
+         display: none;
+}
+
+
+
+.g-welcome-to {
+         width: 80%;
+         margin-left: 10%;
+}
+
+.g-gallery-un-title {
+         width: 80%;
+}
+
+.g-artist-avatar-image {
+         opacity: 0;
+}
+
+.g-artist-avatar-hovering {
+         display: flex;
+}
+
+.shadow-left {
+         box-shadow: -4px 0px 5px #000;
+}
+
+
+
+/* ///////////////////////////////////////////////--[Dashboard page]--/////////////////////////////////////////////// */
+
+
+.DASH-article-section {
+         overflow-y: scroll;
+}
+
+.DASH-article-section::-webkit-scrollbar {
+         width: 0.5rem;
+         background-color: transparent;
+}
+
+.DASH-learn-videos {
+         overflow-y: scroll;
+}
+
+.DASH-learn-videos::-webkit-scrollbar {
+         width: 1px;
+         background-color: transparent;
+}
+
+
+/* /////////////////////////////////ABU///////////////////////////////// */
+.ABU-body {
+         overflow-y: scroll;
+}
+
+.ABU-body::-webkit-scrollbar {
+         width: 0px;
+}
+
+.ABU-personal-description-section {
+         height: 50vh;
+}
+
+.ABU-global-description-text-box {
+         overflow-y: scroll;
+}
+
+.ABU-global-description-text-box::-webkit-scrollbar {
+         width: 3px;
+}
+
+.ABU-global-description-text-box::-webkit-scrollbar-thumb {
+         background-color: #333;
+}
+
+.ABU-back-01 {
+         object-fit: cover;
+}
+
+.ABU-footer-centent-section {
+         width: 88%;
+         height: 80%;
+         border-top-left-radius: 1rem;
+         border-top-right-radius: 1rem;
+}
+
+@media only screen and (max-width : 1200px) {
+         .optionbar-landing {
+                  width: 100% !important;
+         }
+
+         .Title-hub-landing {
+                  flex-direction: column;
+         }
+
+         .option-button-landing {
+                  flex-direction: column;
+                  background-color: initial !important;
+                  backdrop-filter: none;
+         }
+
+         .g-welcome-to {
+                  width: 90%;
+                  margin-left: 0%;
+         }
+
+         .ABU-card {
+                  width: 36%;
+         }
+
+         .g-gallery-un-title {
+                  width: 90%;
+         }
+
+         .landingBTN {
+                  width: 65vw;
+         }
+
+
+         .login-container {
+                  width: 80%;
+                  height: 80%;
+         }
+
+         .transform-right {
+                  transform: translateX(100%);
+         }
+
+         .g-header-section {
+                  background: linear-gradient(to bottom, #0006, #9b8ec788), url("Pictures/gallery-header-background.jpg");
+                  background-size: cover;
+                  background-repeat: no-repeat;
+                  border-bottom-left-radius: 1rem;
+                  border-bottom-right-radius: 1rem;
+         }
+
+         .ABU-personal-description-section {
+                  height: 60vh;
+         }
+
+}
+
+@media only screen and (max-width:900px) {
+         .landing-body-container {
+                  background: linear-gradient(to top, #3337, #0007), url("Pictures/Phone-Background.jpg");
+         }
+
+         .title-explain-landing {
+                  display: none;
+         }
+
+         .footer-landing {
+                  display: flex;
+         }
+
+         .g-header-section {
+                  background: linear-gradient(to bottom, #0006, #9b8ec788), url("Pictures/Phone-g-page.jpg");
+                  background-position: 35%;
+         }
+
+         .g-web-page-un-title {
+                  width: 100%;
+                  height: 80%;
+                  left: 0;
+         }
+
+         .ABU-personal-description-section {
+                  height: 80vh;
+         }
+
+         .g-welcome-to {
+                  width: 80%;
+                  margin-left: 20%;
+         }
+
+         .g-gallery-un-title {
+                  width: 75%;
+         }
+
+         /* ////////////////////ABU////////////////// */
+
+         .ABU-personal-description-card {
+                  width: 70%;
+                  height: 0vh;
+         }
+
+         .ABU-card {
+                  width: 56%;
+         }
+
+}
+
+@media only screen and (max-width: 600px) {
+         .mode-icon {
+                  padding: 0;
+                  height: 120%;
+                  top: -10%;
+         }
+
+         .g-welcome-to {
+                  width: 95%;
+                  margin-left: 0;
+                  margin-right: 5%;
+         }
+
+         .ABU-card {
+                  width: 96%;
+         }
+
+         .information-value-text {
+                  font-size: 5vw;
+                  margin: 0;
+         }
+
+         .information-title-text {
+                  font-size: 8vw;
+         }
+
+         .iformation-items-list {
+                  flex-direction: column;
+                  height: auto;
+                  padding: 2vw;
+         }
+
+         .information-item {
+                  width: 100%;
+         }
+
+         .g-aside-section {
+                  width: 60vw;
+         }
+
+         .g-navbar-section {
+                  width: 90%;
+                  height: 8vh;
+                  right: 5%;
+                  top: auto;
+                  bottom: 0px;
+                  border-radius: 0;
+                  border-top-right-radius: 1rem;
+                  border-top-left-radius: 1rem;
+                  z-index: 100;
+         }
+
+         .g-footer-section {
+                  position: fixed;
+                  bottom: 1vh;
+                  left: 1vh;
+                  z-index: 1;
+         }
+
+
+         #closeNav {
+                  transform: translateY(100%);
+         }
+
+         #openNav {
+                  transform: translateY(0);
+         }
+
+         .line-bet-h4-h3 {
+                  display: flex;
+                  width: 50%;
+                  margin-left: 25%;
+                  margin-top: 2vh;
+                  margin-bottom: 2vh;
+                  border-radius: 2rem;
+                  border: 0.5px solid transparent;
+                  border-image: linear-gradient(to right, #bda6ce3c, #68b6d0, #bda6ce3c) 1;
+         }
+
+         .g-gallery-un-title {
+                  width: 95%;
+         }
+
+         .FIGCAPTEXT {
+                  font-size: 60%;
+                  width: 50%;
+                  display: flex;
+                  justify-content: center;
+         }
+
+         .AVT {
+                  display: none;
+         }
+
+         .g-artist-avatar-image {
+                  opacity: 1;
+         }
+
+         .g-artist-avatar-hovering {
+                  display: none;
+         }
+
+         /* //////////////ABU/////////////// */
+         .ABU-personal-description-card {
+                  width: 90%;
+                  height: 60vh;
+         }
+
+         .ABU-back-01 {
+                  display: none;
+         }
+
+         .ABU-footer-centent-section {
+                  width: 100%;
+                  height: 100%;
+                  border-radius: 0;
+         }
+
+}
